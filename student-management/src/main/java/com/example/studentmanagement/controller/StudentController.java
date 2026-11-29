@@ -24,6 +24,20 @@ public class StudentController {
         return studentService.getAllStudents();
     }
 
+    // Get student by ID
+    @GetMapping("/students/{id}")
+    public ResponseEntity<Student> getStudentById(
+            @PathVariable Long id) {
+
+        Student student = studentService.getStudentById(id);
+
+        if (student != null) {
+            return ResponseEntity.ok(student);
+        }
+
+        return ResponseEntity.notFound().build();
+    }
+
     // Add a student
     @PostMapping("/students")
     public ResponseEntity<Student> addStudent(
